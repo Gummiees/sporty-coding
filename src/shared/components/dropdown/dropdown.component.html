@@ -1,0 +1,5 @@
+<select class="w-full p-2 border border-gray-300 rounded-md" (change)="onChange($event)">
+  @for (option of options(); track option.value) {
+    <option [value]="option.value">{{ option.label }}</option>
+  }
+</select>

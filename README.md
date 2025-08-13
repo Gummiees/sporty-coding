@@ -1,1 +1,2 @@
-# sporty-coding
+# SportyCoding
+

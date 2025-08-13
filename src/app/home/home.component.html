@@ -1,0 +1,27 @@
+<div class="relative flex flex-col gap-4 items-center justify-center w-full">
+  <div class="fixed top-0 left-0 right-0 bg-white flex gap-3 w-full items-center justify-center flex-col sm:flex-row border-b border-gray-300 p-4 z-1">
+    <app-searchbar class="flex-1 w-full sm:w-auto" (searchChange)="onSearchChange($event)" />
+    <app-searchable-dropdown class="flex-1 w-full sm:w-auto" [options]="sportsDropdownOptions()" [selectedValue]="selectedSport()" (selectionChange)="onSportSelected($event)" />
+  </div>
+  @if(loadingLeagues()) {
+    <app-spinner />
+  }
+  @else if(filteredLeagues())
+  {
+  <div class="p-4 mt-32 sm:mt-20 flex flex-col items-center justify-center gap-4">
+    @if(loadingBadge()) {
+      <div class="relative w-40 h-40">
+        <app-spinner />
+      </div>
+    }
+    @else if(seasonBadge()) {
+      <img [src]="seasonBadge()!.strBadge" alt="League Badge" class="w-40 h-40" />
+    }
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      @for (league of filteredLeagues(); track league.idLeague) {
+        <app-league-card [league]="league" (click)="onLeagueClick(league)" />
+      }
+    </div>
+  </div>
+  }
+</div>
